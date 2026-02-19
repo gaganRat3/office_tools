@@ -3,132 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhudev Network Projects</title>
+<title>Bhudev Network | Projects</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Segoe UI', sans-serif;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
-    body {
-        height: 100vh;
-        background: linear-gradient(135deg, #1e3c72, #2a5298);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#0f172a;
+    color:white;
+}
 
-    .container {
-        width: 90%;
-        max-width: 1200px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px;
-    }
+/* Animated Gradient Background */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle at 20% 30%, #1e3a8a, transparent),
+               radial-gradient(circle at 80% 70%, #9333ea, transparent),
+               radial-gradient(circle at 50% 50%, #0ea5e9, transparent);
+    animation:moveBg 15s infinite alternate;
+    z-index:-2;
+}
 
-    .card {
-        background: rgba(255, 255, 255, 0.1);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        padding: 30px 20px;
-        text-align: center;
-        color: white;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        transition: all 0.4s ease;
-        position: relative;
-        overflow: hidden;
-    }
+@keyframes moveBg{
+    0%{ transform:translate(0,0); }
+    100%{ transform:translate(-10%, -10%); }
+}
 
-    .card:hover {
-        transform: translateY(-12px) scale(1.05);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.5);
-    }
+/* Particles Canvas */
+#particles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
 
-    .card::before {
-        content: "";
-        position: absolute;
-        width: 150%;
-        height: 150%;
-        background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
-        transform: rotate(25deg);
-        top: -50%;
-        left: -50%;
-        transition: 0.5s;
-    }
+/* Header */
+header{
+    text-align:center;
+    padding:30px 0;
+    font-size:28px;
+    font-weight:600;
+    letter-spacing:1px;
+}
 
-    .card:hover::before {
-        left: 100%;
-    }
+/* Grid Layout */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
 
-    h2 {
-        margin-bottom: 15px;
-        font-size: 22px;
-    }
+/* Card Style */
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    -webkit-backdrop-filter:blur(15px);
+    backdrop-filter:blur(15px);
+    padding:40px 25px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s ease;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
 
-    p {
-        font-size: 14px;
-        margin-bottom: 20px;
-        opacity: 0.9;
-    }
+.card:hover{
+    transform:translateY(-15px) scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.3);
+}
 
-    .btn {
-        display: inline-block;
-        padding: 10px 20px;
-        border-radius: 30px;
-        background: white;
-        color: #1e3c72;
-        font-weight: bold;
-        text-decoration: none;
-        transition: 0.3s;
-    }
+.card h2{
+    margin-bottom:15px;
+    font-weight:600;
+}
 
-    .btn:hover {
-        background: #ffcc00;
-        color: black;
-    }
+.card p{
+    font-size:14px;
+    opacity:0.8;
+}
 
-    @media(max-width: 768px) {
-        body {
-            height: auto;
-            padding: 40px 0;
-        }
-    }
+.card::after{
+    content:"→";
+    position:absolute;
+    right:20px;
+    bottom:20px;
+    font-size:20px;
+    opacity:0;
+    transition:0.3s;
+}
+
+.card:hover::after{
+    opacity:1;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    margin-top:40px;
+    font-size:14px;
+    opacity:0.6;
+}
+
+/* Loader Styles */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#0f172a;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:opacity 0.5s ease, visibility 0.5s;
+}
+
+.spinner{
+    width:70px;
+    height:70px;
+    border:6px solid rgba(255,255,255,0.2);
+    border-top:6px solid #38bdf8;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:20px;
+    box-shadow:0 0 20px #38bdf8;
+}
+
+@keyframes spin{
+    0%{ transform:rotate(0deg); }
+    100%{ transform:rotate(360deg); }
+}
+
+#loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
 </style>
 </head>
 
 <body>
 
+    <!-- Loader -->
+<div id="loader">
+    <div class="spinner"></div>
+    <h2>Loading Bhudev Network...</h2>
+</div>
+
+
+<canvas id="particles"></canvas>
+
+<header>🚀 Bhudev Network Projects</header>
+
 <div class="container">
 
-    <div class="card">
-        <h2>Flip Book Pro</h2>
-        <p>Login and manage digital flip book system.</p>
-        <a href="https://flip-book-pro-bhudevnetwork.pythonanywhere.com/login/" target="_blank" rel="noopener" class="btn">Open Project</a>
-    </div>
+<div class="card" onclick="openPage('https://flip-book-pro-bhudevnetwork.pythonanywhere.com/login/')">
+<h2>Flip Book Pro</h2>
+<p>Advanced digital flip book management system.</p>
+</div>
 
-    <div class="card">
-        <h2>Biodata Maker</h2>
-        <p>Create professional marriage biodata easily.</p>
-        <a href="https://biodata-maker-bhudevnetwork.pythonanywhere.com/" target="_blank" rel="noopener" class="btn">Open Project</a>
-    </div>
+<div class="card" onclick="openPage('https://biodata-maker-bhudevnetwork.pythonanywhere.com/')">
+<h2>Biodata Maker</h2>
+<p>Create professional marriage biodata easily.</p>
+</div>
 
-    <div class="card">
-        <h2>Mangalfera Welcome Kit</h2>
-        <p>Welcome kit system for marriage events.</p>
-        <a href="https://gaganrat3.github.io/mangalfera-Welcome-Kit/welcomkit.html" target="_blank" rel="noopener" class="btn">Open Project</a>
-    </div>
+<div class="card" onclick="openPage('https://gaganrat3.github.io/mangalfera-Welcome-Kit/welcomkit.html')">
+<h2>Mangalfera Welcome Kit</h2>
+<p>Modern event welcome kit platform.</p>
+</div>
 
-    <div class="card">
-        <h2>Welcome Kit</h2>
-        <p>Modern event welcome kit website.</p>
-        <a href="https://gaganrat3.github.io/welcome-kit/welcomkit.html" target="_blank" rel="noopener" class="btn">Open Project</a>
-    </div>
+<div class="card" onclick="openPage('https://gaganrat3.github.io/welcome-kit/welcomkit.html')">
+<h2>Welcome Kit</h2>
+<p>Premium event welcome management system.</p>
+</div>
 
 </div>
+
+<footer>© 2026 Bhudev Network | Professional Portfolio</footer>
+
+<script>
+function openPage(url){
+    window.open(url, '_blank');
+}
+
+/* Simple Particles Animation */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+class Particle{
+    constructor(){
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.size = Math.random()*2;
+        this.speedX = Math.random()*0.5 - 0.25;
+        this.speedY = Math.random()*0.5 - 0.25;
+    }
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x<0 || this.x>canvas.width) this.speedX *= -1;
+        if(this.y<0 || this.y>canvas.height) this.speedY *= -1;
+    }
+    draw(){
+        ctx.fillStyle="rgba(255,255,255,0.5)";
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function init(){
+    particlesArray=[];
+    for(let i=0;i<100;i++){
+        particlesArray.push(new Particle());
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+// Hide loader after 0.5 seconds
+window.addEventListener('load', ()=>{
+    setTimeout(()=>{
+        document.getElementById('loader').classList.add('hide');
+    }, 500);
+});
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init();
+});
+</script>
 
 </body>
 </html>
